@@ -1,0 +1,847 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <model name="indoor_5">
+    <pose>0 0 0.032142857 0 0 0</pose>
+    <link name="base_link">
+      <!-- Estimated rigid body inertia in kg m^2. Four 6 g rotors bring the estimated total to 650 g. -->
+      <inertial>
+        <mass>0.626</mass>
+        <inertia>
+          <ixx>0.002716686</ixx>
+          <iyy>0.003047413</iyy>
+          <izz>0.005480618</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="guards">
+        <geometry>
+          <mesh>
+            <uri>model://indoor_5/meshes/guards.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.095 0.115 0.14 1</ambient>
+          <diffuse>0.095 0.115 0.14 1</diffuse>
+          <specular>0.18 0.18 0.18 1</specular>
+        </material>
+      </visual>
+      <visual name="shell">
+        <geometry>
+          <mesh>
+            <uri>model://indoor_5/meshes/shell.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.21 0.245 0.285 1</ambient>
+          <diffuse>0.21 0.245 0.285 1</diffuse>
+          <specular>0.18 0.18 0.18 1</specular>
+        </material>
+      </visual>
+      <visual name="trim">
+        <geometry>
+          <mesh>
+            <uri>model://indoor_5/meshes/trim.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.30 0.34 0.38 1</ambient>
+          <diffuse>0.30 0.34 0.38 1</diffuse>
+          <specular>0.18 0.18 0.18 1</specular>
+        </material>
+      </visual>
+      <visual name="rubber">
+        <geometry>
+          <mesh>
+            <uri>model://indoor_5/meshes/rubber.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.035 0.045 0.06 1</ambient>
+          <diffuse>0.035 0.045 0.06 1</diffuse>
+          <specular>0.18 0.18 0.18 1</specular>
+        </material>
+      </visual>
+      <visual name="accent">
+        <geometry>
+          <mesh>
+            <uri>model://indoor_5/meshes/accent.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.09 0.8 0.73 1</ambient>
+          <diffuse>0.09 0.8 0.73 1</diffuse>
+          <specular>0.18 0.18 0.18 1</specular>
+          <emissive>0.09 0.8 0.73 1</emissive>
+        </material>
+      </visual>
+      <visual name="tail">
+        <geometry>
+          <mesh>
+            <uri>model://indoor_5/meshes/tail.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.95 0.21 0.09 1</ambient>
+          <diffuse>0.95 0.21 0.09 1</diffuse>
+          <specular>0.18 0.18 0.18 1</specular>
+          <emissive>0.95 0.21 0.09 1</emissive>
+        </material>
+      </visual>
+      <collision name="fuselage">
+        <pose>0 0 0.001428571 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.111428571 0.068571429 0.057857143</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="longitudinal_bridge">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.218571429 0.031428571 0.028571429</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="lateral_bridge">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.031428571 0.21 0.028571429</size>
+          </box>
+        </geometry>
+      </collision>
+      <!-- Each cylinder covers the guard and the disk swept by its propeller. -->
+      <collision name="guard_0">
+        <pose>0.085714286 -0.085714286 0.000714286 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.071428571</radius>
+            <length>0.034285714</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="pad_0">
+        <pose>0.085714286 -0.085714286 -0.023035714 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.01</radius>
+            <length>0.014642857</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="guard_1">
+        <pose>-0.085714286 0.085714286 0.000714286 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.071428571</radius>
+            <length>0.034285714</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="pad_1">
+        <pose>-0.085714286 0.085714286 -0.023035714 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.01</radius>
+            <length>0.014642857</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="guard_2">
+        <pose>0.085714286 0.085714286 0.000714286 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.071428571</radius>
+            <length>0.034285714</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="pad_2">
+        <pose>0.085714286 0.085714286 -0.023035714 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.01</radius>
+            <length>0.014642857</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="guard_3">
+        <pose>-0.085714286 -0.085714286 0.000714286 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.071428571</radius>
+            <length>0.034285714</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="pad_3">
+        <pose>-0.085714286 -0.085714286 -0.023035714 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.01</radius>
+            <length>0.014642857</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <sensor name="air_pressure_sensor" type="air_pressure">
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+        <air_pressure>
+          <pressure>
+            <noise type="gaussian">
+              <mean>0</mean>
+              <stddev>0.01</stddev>
+            </noise>
+          </pressure>
+        </air_pressure>
+      </sensor>
+      <sensor name="magnetometer_sensor" type="magnetometer">
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+        <magnetometer>
+          <x>
+            <noise type="gaussian">
+              <stddev>0.0001</stddev>
+            </noise>
+          </x>
+          <y>
+            <noise type="gaussian">
+              <stddev>0.0001</stddev>
+            </noise>
+          </y>
+          <z>
+            <noise type="gaussian">
+              <stddev>0.0001</stddev>
+            </noise>
+          </z>
+        </magnetometer>
+      </sensor>
+      <sensor name="imu_sensor" type="imu">
+        <always_on>1</always_on>
+        <update_rate>250</update_rate>
+        <imu>
+          <angular_velocity>
+            <x>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.00018665</stddev>
+                <dynamic_bias_stddev>3.8785e-05</dynamic_bias_stddev>
+                <dynamic_bias_correlation_time>1000</dynamic_bias_correlation_time>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.00018665</stddev>
+                <dynamic_bias_stddev>3.8785e-05</dynamic_bias_stddev>
+                <dynamic_bias_correlation_time>1000</dynamic_bias_correlation_time>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.00018665</stddev>
+                <dynamic_bias_stddev>3.8785e-05</dynamic_bias_stddev>
+                <dynamic_bias_correlation_time>1000</dynamic_bias_correlation_time>
+              </noise>
+            </z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.00186</stddev>
+                <dynamic_bias_stddev>0.006</dynamic_bias_stddev>
+                <dynamic_bias_correlation_time>300</dynamic_bias_correlation_time>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.00186</stddev>
+                <dynamic_bias_stddev>0.006</dynamic_bias_stddev>
+                <dynamic_bias_correlation_time>300</dynamic_bias_correlation_time>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.00186</stddev>
+                <dynamic_bias_stddev>0.006</dynamic_bias_stddev>
+                <dynamic_bias_correlation_time>300</dynamic_bias_correlation_time>
+              </noise>
+            </z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+      <!-- Dedicated perception IMU. PX4 subscribes only to imu_sensor above.
+           TDK DS-000577 rev 1.0, tables 1 and 2, low noise at 25 C, 100 Hz bandwidth.
+           16-bit gyro +/-1000 dps (32.8 LSB/dps), accelerometer +/-8 g (4096 LSB/g).
+           SI units. Initial tolerance / 3 is a simulation assumption for bias sigma.
+           Noise is independent per axis. No temperature model or ideal orientation. -->
+      <sensor name="icm45686" type="imu">
+        <pose>0 0 0 0 0 0</pose>
+        <topic>/indoor_5/imu/icm45686</topic>
+        <always_on>true</always_on>
+        <update_rate>200</update_rate>
+        <imu>
+          <enable_orientation>false</enable_orientation>
+          <angular_velocity>
+            <x>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.000663225115758</stddev>
+                <bias_mean>0</bias_mean>
+                <bias_stddev>0.00174532925199</bias_stddev>
+                <precision>0.000532112576828</precision>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.000663225115758</stddev>
+                <bias_mean>0</bias_mean>
+                <bias_stddev>0.00174532925199</bias_stddev>
+                <precision>0.000532112576828</precision>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.000663225115758</stddev>
+                <bias_mean>0</bias_mean>
+                <bias_stddev>0.00174532925199</bias_stddev>
+                <precision>0.000532112576828</precision>
+              </noise>
+            </z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.006864655</stddev>
+                <bias_mean>0</bias_mean>
+                <bias_stddev>0.0326888333333</bias_stddev>
+                <precision>0.00239420166016</precision>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.006864655</stddev>
+                <bias_mean>0</bias_mean>
+                <bias_stddev>0.0326888333333</bias_stddev>
+                <precision>0.00239420166016</precision>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.006864655</stddev>
+                <bias_mean>0</bias_mean>
+                <bias_stddev>0.0326888333333</bias_stddev>
+                <precision>0.00239420166016</precision>
+              </noise>
+            </z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+      <sensor name="navsat_sensor" type="navsat">
+        <always_on>1</always_on>
+        <update_rate>30</update_rate>
+      </sensor>
+      <!-- VL53L9CX, DS14879 Rev 9, tables 3, 21-23 and 31.
+           Precision mode, 55 x 42 deg receive FoV. The simulator samples
+           radial ranges with fixed 1 mm noise, without optical crosstalk.
+           FLU, +X forward. Four horizontal axes spaced by 90 degrees
+           leave a nominal 35 degree receive gap. The axial pair points up and down. -->
+
+      <visual name="tof_front_housing">
+        <pose degrees="true">0.10748 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.00464 0.01283 0.0061</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.015 0.022 0.03 1</ambient>
+          <diffuse>0.03 0.04 0.055 1</diffuse>
+          <specular>0.45 0.5 0.55 1</specular>
+        </material>
+      </visual>
+      <sensor name="tof_front" type="gpu_lidar">
+        <pose degrees="true">0.11 0 0 0 0 0</pose>
+        <topic>/indoor_5/tof/front</topic>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <update_rate>30</update_rate>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>54</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.4799655443</min_angle>
+              <max_angle>0.4799655443</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>42</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.3665191429</min_angle>
+              <max_angle>0.3665191429</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.05</min>
+            <max>8.8</max>
+            <resolution>0.001</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0.001</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+
+      <visual name="tof_left_housing">
+        <pose degrees="true">0 0.10348 0 0 0 90</pose>
+        <geometry>
+          <box>
+            <size>0.00464 0.01283 0.0061</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.015 0.022 0.03 1</ambient>
+          <diffuse>0.03 0.04 0.055 1</diffuse>
+          <specular>0.45 0.5 0.55 1</specular>
+        </material>
+      </visual>
+      <sensor name="tof_left" type="gpu_lidar">
+        <pose degrees="true">0 0.106 0 0 0 90</pose>
+        <topic>/indoor_5/tof/left</topic>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <update_rate>30</update_rate>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>54</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.4799655443</min_angle>
+              <max_angle>0.4799655443</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>42</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.3665191429</min_angle>
+              <max_angle>0.3665191429</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.05</min>
+            <max>8.8</max>
+            <resolution>0.001</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0.001</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+
+      <visual name="tof_rear_housing">
+        <pose degrees="true">-0.10748 0 0 0 0 180</pose>
+        <geometry>
+          <box>
+            <size>0.00464 0.01283 0.0061</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.015 0.022 0.03 1</ambient>
+          <diffuse>0.03 0.04 0.055 1</diffuse>
+          <specular>0.45 0.5 0.55 1</specular>
+        </material>
+      </visual>
+      <sensor name="tof_rear" type="gpu_lidar">
+        <pose degrees="true">-0.11 0 0 0 0 180</pose>
+        <topic>/indoor_5/tof/rear</topic>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <update_rate>30</update_rate>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>54</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.4799655443</min_angle>
+              <max_angle>0.4799655443</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>42</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.3665191429</min_angle>
+              <max_angle>0.3665191429</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.05</min>
+            <max>8.8</max>
+            <resolution>0.001</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0.001</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+
+      <visual name="tof_right_housing">
+        <pose degrees="true">0 -0.10348 0 0 0 -90</pose>
+        <geometry>
+          <box>
+            <size>0.00464 0.01283 0.0061</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.015 0.022 0.03 1</ambient>
+          <diffuse>0.03 0.04 0.055 1</diffuse>
+          <specular>0.45 0.5 0.55 1</specular>
+        </material>
+      </visual>
+      <sensor name="tof_right" type="gpu_lidar">
+        <pose degrees="true">0 -0.106 0 0 0 -90</pose>
+        <topic>/indoor_5/tof/right</topic>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <update_rate>30</update_rate>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>54</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.4799655443</min_angle>
+              <max_angle>0.4799655443</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>42</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.3665191429</min_angle>
+              <max_angle>0.3665191429</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.05</min>
+            <max>8.8</max>
+            <resolution>0.001</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0.001</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+
+      <visual name="tof_up_housing">
+        <pose degrees="true">0 0 0.02898 0 -90 0</pose>
+        <geometry>
+          <box>
+            <size>0.00464 0.01283 0.0061</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.015 0.022 0.03 1</ambient>
+          <diffuse>0.03 0.04 0.055 1</diffuse>
+          <specular>0.45 0.5 0.55 1</specular>
+        </material>
+      </visual>
+      <sensor name="tof_up" type="gpu_lidar">
+        <pose degrees="true">0 0 0.0315 0 -90 0</pose>
+        <topic>/indoor_5/tof/up</topic>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <update_rate>30</update_rate>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>54</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.4799655443</min_angle>
+              <max_angle>0.4799655443</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>42</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.3665191429</min_angle>
+              <max_angle>0.3665191429</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.05</min>
+            <max>8.8</max>
+            <resolution>0.001</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0.001</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+
+      <visual name="tof_down_housing">
+        <pose degrees="true">0 0 -0.02608 0 90 0</pose>
+        <geometry>
+          <box>
+            <size>0.00464 0.01283 0.0061</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.015 0.022 0.03 1</ambient>
+          <diffuse>0.03 0.04 0.055 1</diffuse>
+          <specular>0.45 0.5 0.55 1</specular>
+        </material>
+      </visual>
+      <sensor name="tof_down" type="gpu_lidar">
+        <pose degrees="true">0 0 -0.0286 0 90 0</pose>
+        <topic>/indoor_5/tof/down</topic>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <update_rate>30</update_rate>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>54</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.4799655443</min_angle>
+              <max_angle>0.4799655443</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>42</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.3665191429</min_angle>
+              <max_angle>0.3665191429</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.05</min>
+            <max>8.8</max>
+            <resolution>0.001</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0.001</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+    </link>
+    <link name="rotor_0">
+      <pose relative_to="base_link">0.085714286 -0.085714286 0.007857143 0 0 0</pose>
+      <inertial>
+        <mass>0.006</mass>
+        <inertia>
+          <ixx>0.000002806</ixx>
+          <iyy>0.000002806</iyy>
+          <izz>0.000005357</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="prop_ccw">
+        <geometry>
+          <mesh>
+            <uri>model://indoor_5/meshes/prop_ccw.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.14 0.16 0.18 1</ambient>
+          <diffuse>0.14 0.16 0.18 1</diffuse>
+          <specular>0.18 0.18 0.18 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_0_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_0</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <link name="rotor_1">
+      <pose relative_to="base_link">-0.085714286 0.085714286 0.007857143 0 0 0</pose>
+      <inertial>
+        <mass>0.006</mass>
+        <inertia>
+          <ixx>0.000002806</ixx>
+          <iyy>0.000002806</iyy>
+          <izz>0.000005357</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="prop_ccw">
+        <geometry>
+          <mesh>
+            <uri>model://indoor_5/meshes/prop_ccw.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.14 0.16 0.18 1</ambient>
+          <diffuse>0.14 0.16 0.18 1</diffuse>
+          <specular>0.18 0.18 0.18 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_1_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <link name="rotor_2">
+      <pose relative_to="base_link">0.085714286 0.085714286 0.007857143 0 0 0</pose>
+      <inertial>
+        <mass>0.006</mass>
+        <inertia>
+          <ixx>0.000002806</ixx>
+          <iyy>0.000002806</iyy>
+          <izz>0.000005357</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="prop_cw">
+        <geometry>
+          <mesh>
+            <uri>model://indoor_5/meshes/prop_cw.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.14 0.16 0.18 1</ambient>
+          <diffuse>0.14 0.16 0.18 1</diffuse>
+          <specular>0.18 0.18 0.18 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_2_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <link name="rotor_3">
+      <pose relative_to="base_link">-0.085714286 -0.085714286 0.007857143 0 0 0</pose>
+      <inertial>
+        <mass>0.006</mass>
+        <inertia>
+          <ixx>0.000002806</ixx>
+          <iyy>0.000002806</iyy>
+          <izz>0.000005357</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="prop_cw">
+        <geometry>
+          <mesh>
+            <uri>model://indoor_5/meshes/prop_cw.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.14 0.16 0.18 1</ambient>
+          <diffuse>0.14 0.16 0.18 1</diffuse>
+          <specular>0.18 0.18 0.18 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_3_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <!-- Gazebo supplies ideal odometry until a perception pipeline provides external vision. -->
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <dimensions>3</dimensions>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+    <!-- Effective thrust coefficient scaled for the 0-1000 Gazebo ESC command range. -->
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_0_joint</jointName>
+      <linkName>rotor_0</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.02</timeConstantUp>
+      <timeConstantDown>0.035</timeConstantDown>
+      <maxRotVelocity>1000</maxRotVelocity>
+      <motorConstant>4.27e-6</motorConstant>
+      <momentConstant>0.00857</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>0</motorNumber>
+      <rotorDragCoefficient>1.46e-5</rotorDragCoefficient>
+      <rollingMomentCoefficient>2.60e-7</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_1_joint</jointName>
+      <linkName>rotor_1</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.02</timeConstantUp>
+      <timeConstantDown>0.035</timeConstantDown>
+      <maxRotVelocity>1000</maxRotVelocity>
+      <motorConstant>4.27e-6</motorConstant>
+      <momentConstant>0.00857</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>1</motorNumber>
+      <rotorDragCoefficient>1.46e-5</rotorDragCoefficient>
+      <rollingMomentCoefficient>2.60e-7</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_2_joint</jointName>
+      <linkName>rotor_2</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.02</timeConstantUp>
+      <timeConstantDown>0.035</timeConstantDown>
+      <maxRotVelocity>1000</maxRotVelocity>
+      <motorConstant>4.27e-6</motorConstant>
+      <momentConstant>0.00857</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>2</motorNumber>
+      <rotorDragCoefficient>1.46e-5</rotorDragCoefficient>
+      <rollingMomentCoefficient>2.60e-7</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <jointName>rotor_3_joint</jointName>
+      <linkName>rotor_3</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.02</timeConstantUp>
+      <timeConstantDown>0.035</timeConstantDown>
+      <maxRotVelocity>1000</maxRotVelocity>
+      <motorConstant>4.27e-6</motorConstant>
+      <momentConstant>0.00857</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>3</motorNumber>
+      <rotorDragCoefficient>1.46e-5</rotorDragCoefficient>
+      <rollingMomentCoefficient>2.60e-7</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+  </model>
+</sdf>
