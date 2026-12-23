@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sdf version="1.9">
   <model name="indoor_5">
-    <pose>0 0 0.032142857 0 0 0</pose>
+    <pose>0 0 0.054 0 0 0</pose>
     <link name="base_link">
-      <!-- Estimated rigid body inertia in kg m^2. Four 6 g rotors bring the estimated total to 650 g. -->
+      <!-- Estimated inertia in kg m^2, excluding four 6 g rotors and four 12 g feet (650 g total). -->
       <inertial>
-        <mass>0.626</mass>
+        <mass>0.578</mass>
         <inertia>
-          <ixx>0.002716686</ixx>
-          <iyy>0.003047413</iyy>
-          <izz>0.005480618</izz>
+          <ixx>0.002283957</ixx>
+          <iyy>0.002614684</iyy>
+          <izz>0.004773368</izz>
           <ixy>0</ixy>
           <ixz>0</ixz>
           <iyz>0</iyz>
@@ -123,7 +123,7 @@
           </cylinder>
         </geometry>
       </collision>
-      <collision name="pad_0">
+      <collision name="pad_mount_0">
         <pose>0.085714286 -0.085714286 -0.023035714 0 0 0</pose>
         <geometry>
           <cylinder>
@@ -141,7 +141,7 @@
           </cylinder>
         </geometry>
       </collision>
-      <collision name="pad_1">
+      <collision name="pad_mount_1">
         <pose>-0.085714286 0.085714286 -0.023035714 0 0 0</pose>
         <geometry>
           <cylinder>
@@ -159,7 +159,7 @@
           </cylinder>
         </geometry>
       </collision>
-      <collision name="pad_2">
+      <collision name="pad_mount_2">
         <pose>0.085714286 0.085714286 -0.023035714 0 0 0</pose>
         <geometry>
           <cylinder>
@@ -177,7 +177,7 @@
           </cylinder>
         </geometry>
       </collision>
-      <collision name="pad_3">
+      <collision name="pad_mount_3">
         <pose>-0.085714286 -0.085714286 -0.023035714 0 0 0</pose>
         <geometry>
           <cylinder>
@@ -377,7 +377,7 @@
         <topic>/indoor_5/tof/front</topic>
         <always_on>true</always_on>
         <visualize>false</visualize>
-        <update_rate>30</update_rate>
+        <update_rate>20</update_rate>
         <lidar>
           <scan>
             <horizontal>
@@ -424,7 +424,7 @@
         <topic>/indoor_5/tof/left</topic>
         <always_on>true</always_on>
         <visualize>false</visualize>
-        <update_rate>30</update_rate>
+        <update_rate>20</update_rate>
         <lidar>
           <scan>
             <horizontal>
@@ -471,7 +471,7 @@
         <topic>/indoor_5/tof/rear</topic>
         <always_on>true</always_on>
         <visualize>false</visualize>
-        <update_rate>30</update_rate>
+        <update_rate>20</update_rate>
         <lidar>
           <scan>
             <horizontal>
@@ -518,7 +518,7 @@
         <topic>/indoor_5/tof/right</topic>
         <always_on>true</always_on>
         <visualize>false</visualize>
-        <update_rate>30</update_rate>
+        <update_rate>20</update_rate>
         <lidar>
           <scan>
             <horizontal>
@@ -565,7 +565,7 @@
         <topic>/indoor_5/tof/up</topic>
         <always_on>true</always_on>
         <visualize>false</visualize>
-        <update_rate>30</update_rate>
+        <update_rate>20</update_rate>
         <lidar>
           <scan>
             <horizontal>
@@ -612,7 +612,7 @@
         <topic>/indoor_5/tof/down</topic>
         <always_on>true</always_on>
         <visualize>false</visualize>
-        <update_rate>30</update_rate>
+        <update_rate>20</update_rate>
         <lidar>
           <scan>
             <horizontal>
@@ -641,6 +641,197 @@
         </lidar>
       </sensor>
     </link>
+    <!-- Independent spring-damper feet slide up into the existing pad housings.
+         At full 20 mm compression the floor stays 3.4 mm below the lower ToF.
+         Stiffness (N/m) and damping (N s/m) are simulation assumptions. -->
+    <link name="foot_0">
+      <pose relative_to="base_link">0.085714286 -0.085714286 -0.040 0 0 0</pose>
+      <inertial>
+        <mass>0.012</mass>
+        <inertia>
+          <ixx>8.19e-7</ixx>
+          <iyy>8.19e-7</iyy>
+          <izz>4.86e-7</izz>
+        </inertia>
+      </inertial>
+      <collision name="sole">
+        <geometry>
+          <cylinder>
+            <radius>0.009</radius>
+            <length>0.024</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="rubber">
+        <geometry>
+          <cylinder>
+            <radius>0.009</radius>
+            <length>0.024</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.035 0.045 0.06 1</ambient>
+          <diffuse>0.035 0.045 0.06 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="suspension_0" type="prismatic">
+      <parent>base_link</parent>
+      <child>foot_0</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0.020</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>6500</spring_stiffness>
+          <damping>40</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="foot_1">
+      <pose relative_to="base_link">-0.085714286 0.085714286 -0.040 0 0 0</pose>
+      <inertial>
+        <mass>0.012</mass>
+        <inertia>
+          <ixx>8.19e-7</ixx>
+          <iyy>8.19e-7</iyy>
+          <izz>4.86e-7</izz>
+        </inertia>
+      </inertial>
+      <collision name="sole">
+        <geometry>
+          <cylinder>
+            <radius>0.009</radius>
+            <length>0.024</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="rubber">
+        <geometry>
+          <cylinder>
+            <radius>0.009</radius>
+            <length>0.024</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.035 0.045 0.06 1</ambient>
+          <diffuse>0.035 0.045 0.06 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="suspension_1" type="prismatic">
+      <parent>base_link</parent>
+      <child>foot_1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0.020</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>6500</spring_stiffness>
+          <damping>40</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="foot_2">
+      <pose relative_to="base_link">0.085714286 0.085714286 -0.040 0 0 0</pose>
+      <inertial>
+        <mass>0.012</mass>
+        <inertia>
+          <ixx>8.19e-7</ixx>
+          <iyy>8.19e-7</iyy>
+          <izz>4.86e-7</izz>
+        </inertia>
+      </inertial>
+      <collision name="sole">
+        <geometry>
+          <cylinder>
+            <radius>0.009</radius>
+            <length>0.024</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="rubber">
+        <geometry>
+          <cylinder>
+            <radius>0.009</radius>
+            <length>0.024</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.035 0.045 0.06 1</ambient>
+          <diffuse>0.035 0.045 0.06 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="suspension_2" type="prismatic">
+      <parent>base_link</parent>
+      <child>foot_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0.020</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>6500</spring_stiffness>
+          <damping>40</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="foot_3">
+      <pose relative_to="base_link">-0.085714286 -0.085714286 -0.040 0 0 0</pose>
+      <inertial>
+        <mass>0.012</mass>
+        <inertia>
+          <ixx>8.19e-7</ixx>
+          <iyy>8.19e-7</iyy>
+          <izz>4.86e-7</izz>
+        </inertia>
+      </inertial>
+      <collision name="sole">
+        <geometry>
+          <cylinder>
+            <radius>0.009</radius>
+            <length>0.024</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="rubber">
+        <geometry>
+          <cylinder>
+            <radius>0.009</radius>
+            <length>0.024</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.035 0.045 0.06 1</ambient>
+          <diffuse>0.035 0.045 0.06 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="suspension_3" type="prismatic">
+      <parent>base_link</parent>
+      <child>foot_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0.020</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>6500</spring_stiffness>
+          <damping>40</damping>
+        </dynamics>
+      </axis>
+    </joint>
     <link name="rotor_0">
       <pose relative_to="base_link">0.085714286 -0.085714286 0.007857143 0 0 0</pose>
       <inertial>
